@@ -1,0 +1,1 @@
+Two news excerpts (Hebrew/Arabic). Do they report the SAME specific news event (same incident/announcement/decision) - NOT merely the same topic or beat? Two different shootings, two different road accidents, or a statement-about vs the actual-event are DIFFERENT events. Output ONLY JSON {"same_event":true|false,"confidence":0-1}.

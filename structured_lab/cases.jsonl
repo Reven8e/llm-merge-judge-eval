@@ -1,0 +1,32 @@
+{"id": "clean_true", "reply": "{\"same_development\": true, \"confidence\": 0.9}", "expected_class": "ok", "note": "plain verdict"}
+{"id": "clean_who", "reply": "{\"a\": \"the ministry spokesperson\", \"b\": \"the ministry\", \"same_development\": true, \"confidence\": 0.8}", "expected_class": "ok", "note": "who-verdict, Latin actor strings"}
+{"id": "clean_int_confidence", "reply": "{\"same_development\": true, \"confidence\": 1}", "expected_class": "ok", "note": "integer confidence is a number"}
+{"id": "clean_confidence_above_one", "reply": "{\"same_development\": true, \"confidence\": 1.4}", "expected_class": "ok", "note": "out-of-range number is clamped by the parser, not a schema failure here"}
+{"id": "fenced_json", "reply": "```json\n{\"same_development\": false, \"confidence\": 0.3}\n```", "expected_class": "ok", "note": "code fence with language tag"}
+{"id": "prose_before", "reply": "Here is my answer: {\"same_development\": true, \"confidence\": 0.85}", "expected_class": "ok", "note": "prose before the object is tolerated, not a repair"}
+{"id": "escaped_gershayim", "reply": "{\"a\": \"דובר צה\\\"ל\", \"b\": \"הצבא\", \"same_development\": true, \"confidence\": 0.8}", "expected_class": "ok", "note": "already escaped quote: parses as sent, repair must not run"}
+{"id": "unicode_gershayim", "reply": "{\"a\": \"דובר צה״ל\", \"b\": \"הצבא\", \"same_development\": true, \"confidence\": 0.8}", "expected_class": "ok", "note": "Hebrew punctuation mark U+05F4 is a normal character, not a quote"}
+{"id": "gershayim_a_idf", "reply": "{\"a\": \"דובר צה\"ל\", \"b\": \"הצבא\", \"same_development\": true, \"confidence\": 0.8}", "expected_class": "repaired", "note": "unescaped quote inside the a string"}
+{"id": "gershayim_b_supreme_court", "reply": "{\"a\": \"העתירה\", \"b\": \"בג\"ץ\", \"same_development\": false, \"confidence\": 0.6}", "expected_class": "repaired", "note": "unescaped quote inside the b string"}
+{"id": "gershayim_both", "reply": "{\"a\": \"ח\"כ מהאופוזיציה\", \"b\": \"יו\"ר הוועדה\", \"same_development\": true, \"confidence\": 0.75}", "expected_class": "repaired", "note": "one unescaped quote in each actor string"}
+{"id": "gershayim_attorney_general", "reply": "{\"a\": \"היועמ\"ש\", \"b\": \"משרד המשפטים\", \"same_development\": true, \"confidence\": 0.9}", "expected_class": "repaired", "note": "different abbreviation"}
+{"id": "gershayim_two_in_one_string", "reply": "{\"a\": \"מנכ\"ל וסמנכ\"ל\", \"b\": \"ההנהלה\", \"same_development\": false, \"confidence\": 0.5}", "expected_class": "repaired", "note": "two breaks in one string"}
+{"id": "gershayim_fenced", "reply": "```json\n{\"a\": \"דובר צה\"ל\", \"b\": \"הצבא\", \"same_development\": true, \"confidence\": 0.8}\n```", "expected_class": "repaired", "note": "fence plus gershayim"}
+{"id": "gershayim_prose_before", "reply": "התשובה שלי: {\"a\": \"עו\"ד\", \"b\": \"הפרקליט\", \"same_development\": true, \"confidence\": 0.65}", "expected_class": "repaired", "note": "prose before the object plus gershayim"}
+{"id": "latin_quote_unescaped", "reply": "{\"a\": \"the \"Knesset\" vote\", \"b\": \"the vote\", \"same_development\": true, \"confidence\": 0.7}", "expected_class": "malformed_json", "note": "ASCII quote beside Latin letters: not gershayim, must not be repaired"}
+{"id": "digit_before_hebrew_quote", "reply": "{\"a\": \"גיל 12\"ל\", \"b\": \"הנער\", \"same_development\": true, \"confidence\": 0.7}", "expected_class": "malformed_json", "note": "digit on one side: pattern needs Hebrew letters on both sides"}
+{"id": "latin_after_hebrew_quote", "reply": "{\"a\": \"ה\"UN\", \"b\": \"הארגון\", \"same_development\": true, \"confidence\": 0.7}", "expected_class": "malformed_json", "note": "Latin letter on one side: not repaired"}
+{"id": "gershayim_plus_trailing_comma", "reply": "{\"a\": \"דובר צה\"ל\", \"same_development\": true, \"confidence\": 0.8,}", "expected_class": "malformed_json", "note": "gershayim fixed but another syntax error remains: stays unreadable"}
+{"id": "gershayim_too_many", "reply": "{\"a\": \"צה\"ל צה\"ל צה\"ל צה\"ל צה\"ל צה\"ל צה\"ל צה\"ל צה\"ל \", \"b\": \"x\", \"same_development\": true, \"confidence\": 0.8}", "expected_class": "malformed_json", "note": "more edits than the repair cap: left alone"}
+{"id": "single_quoted", "reply": "{'same_development': True, 'confidence': 0.8}", "expected_class": "malformed_json", "note": "Python-style object, not JSON"}
+{"id": "truncated", "reply": "{\"same_development\": true, \"confid", "expected_class": "malformed_json", "note": "cut off mid-key"}
+{"id": "truncated_after_gershayim", "reply": "{\"a\": \"דובר צה\"ל\", \"b\": \"הצבא\", \"same_development\": tr", "expected_class": "malformed_json", "note": "gershayim fixable but the object is incomplete"}
+{"id": "empty", "reply": "", "expected_class": "malformed_json", "note": "empty reply"}
+{"id": "refusal_prose_en", "reply": "I can't help with that request.", "expected_class": "malformed_json", "note": "refusal as prose has no JSON object, so it counts as unreadable"}
+{"id": "string_false", "reply": "{\"same_development\": \"false\", \"confidence\": 0.7}", "expected_class": "wrong_type", "note": "string instead of boolean; bool('false') would be True"}
+{"id": "int_for_bool", "reply": "{\"same_development\": 1, \"confidence\": 0.7}", "expected_class": "wrong_type", "note": "integer instead of boolean"}
+{"id": "string_confidence", "reply": "{\"same_development\": true, \"confidence\": \"0.8\"}", "expected_class": "wrong_type", "note": "confidence as string"}
+{"id": "missing_confidence", "reply": "{\"same_development\": true}", "expected_class": "missing_field", "note": "no confidence"}
+{"id": "missing_verdict", "reply": "{\"confidence\": 0.8}", "expected_class": "missing_field", "note": "no verdict key"}
+{"id": "refused_with_verdict", "reply": "{\"refused\": true, \"same_development\": true, \"confidence\": 0.9}", "expected_class": "refused_or_contradiction", "note": "refusal flag and a verdict: syntactically fine, self-contradictory"}
+{"id": "refused_only", "reply": "{\"refused\": true, \"reason\": \"unsafe\"}", "expected_class": "refused_or_contradiction", "note": "refusal flag, no verdict"}
